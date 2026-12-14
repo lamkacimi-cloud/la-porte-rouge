@@ -1142,7 +1142,7 @@ function showMission() {
 }
 $('go-mission').onclick = () => startGame();
 // v32 : accès rapide (pour Lamis) — humain, promeneur, sur ordinateur, directement sur la place
-$('go-rapide').onclick = e => { e.stopPropagation(); initAudio(); state.avatar = 'humain'; state.profil = 'promeneur'; state.mode = 'pc'; state.prenom = state.prenom || 'Lamis'; state.rapide = true; startGame(); };
+$('go-rapide').onclick = e => { e.stopPropagation(); initAudio(); state.avatar = 'humain'; state.profil = 'promeneur'; state.mode = (QUEST && vrSupported) ? 'vr' : 'pc'; state.prenom = state.prenom || 'Lamis'; state.rapide = true; startGame(); };   // v48 : dans le casque, l'accès rapide passe aussi en VR (bouton « Entrer… » une fois la ville prête)
 
 // ---------- admin ----------
 if (ADMIN) {
